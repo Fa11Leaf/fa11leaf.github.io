@@ -1,337 +1,165 @@
-# Fa11Leaf 的 Weblog · 项目文档
+# Fa11Leaf 的 Weblog
 
-以 [Astro](https://astro.build/) 构建、托管于 GitHub Pages 的静态个人博客。
+使用 Astro 构建的静态个人博客，记录黄睿竣在西南交通大学的学习、实践与设备折腾。
 
-- 线上地址：[https://fa11leaf.github.io/](https://fa11leaf.github.io/)
-- 源码仓库：[https://github.com/Fa11Leaf/Fa11Leaf.github.io](https://github.com/Fa11Leaf/Fa11Leaf.github.io)
+- [访问网站](https://fa11leaf.github.io/)
+- [源码仓库](https://github.com/Fa11Leaf/fa11leaf.github.io)
 - 许可：[MIT](LICENSE)
 
+## 当前实现
 
+- 首页由个人名片、介绍、关键词和文章卡片组成；标语岛已移除。
+- 浅色主题以白色为底，深色主题以藏青色 `#14243c` 为底，粉色作为强调色。初始跟随系统，手动切换后保存选择。
+- 顶部导航固定在窗口顶部，背景不透明度仅比普通内容岛高 2 个百分点；底栏是页面末尾独立的圆角岛，随页面滚动。
+- 首页采用类似 Steam 个人资料页的背景：双图独立贴住窗口两侧，中间留白随窗口宽度变化。宽高比不大于 `6/5` 时只展示左图。
+- 单图背景与双图背景共同参与轮播，静态展示 12 秒，随后用 1 秒淡入淡出切换。照片轻度模糊 `3px`，覆盖 10% 主题色遮罩。
+- 无鼠标跟随、粒子或逐帧 JavaScript 动画；页面进入后台、系统开启“减少动态效果”时暂停轮播。没有手动暂停按钮。
+- 关于页和文章页沿用另一套背景轮播；文章内容在构建时生成 HTML，无需运行浏览器脚本才能阅读。
 
----
+当前仅开发博客前台。Vue 3 写作管理界面、本地发布服务属于[后续策划](docs/writing-manager/prompt.md)，尚未实现。
 
-## 一、项目概览
+## 本地运行
 
-### 是什么
-
-黄睿竣（西南交通大学，大功率半导体科学与工程专业）的个人 Weblog。它既是专业课程作业，也是大学四年的学习与工作日志，性质上更接近一份持续更新的个人简历。
-
-- 作者：黄睿竣
-- GitHub：[@Fa11Leaf](https://github.com/Fa11Leaf)
-
-### 站点形态
-
-纯静态。构建期把所有页面预先渲染为真实的 `.html` 文件，访客拿到的是完整 HTML——不依赖任何服务端程序，也不需要浏览器执行 JavaScript 才能看到正文。托管在 GitHub Pages，由 GitHub Actions 在每次向 `main` 推送时于云端构建并发布。
-
-### 当前状态
-
-| 项          | 值                                         | 依据                   |
-| ----------- | ------------------------------------------ | ---------------------- |
-| 包名 / 版本 | `weblog` / `3.0.0`（`private`）      | `package.json`       |
-| 最新提交    | `Alpha0.1.0`                             | `git log`            |
-| 开发分支    | `astro-migration`（`main` 为发布分支） | `git branch`         |
-| 文章数量    | 1 篇                                       | `src/content/posts/` |
-| 许可        | MIT                                        | `LICENSE`            |
-
----
-
-## 二、技术栈与运行环境
-
-### 依赖
-
-技术选型全部集中在 `package.json`：
-
-- **Astro `^7.3.5`** —— 唯一的运行时依赖。`dependencies` 中只有这一项，没有引入任何 UI 框架、CSS 框架或客户端脚本库。
-- **输出模式 `static`** —— 见 `astro.config.mjs`。构建时把每个页面渲染成真正的 `.html` 文件。
-- **`site: 'https://fa11leaf.github.io'`** —— 作用是让 Astro 生成正确的绝对地址（供 canonical 链接、未来的 RSS 等使用），站点部署在域名根路径，因此**不需要**配置 `base`。
-
-### 环境要求
-
-| 项      | 要求       | 说明                               |
-| ------- | ---------- | ---------------------------------- |
-| Node.js | ≥ 22.12.0 | Astro 7 的要求，用`node -v` 自查 |
-| npm     | ≥ 9.6.5   | Astro 7 的要求                     |
-
-CI 侧无需额外配置：`withastro/action@v6` 默认使用 Node 24，满足上述要求。
-
-### TypeScript
-
-本项目不是 TypeScript 项目。`tsconfig.json` 只做两件事：
-
-1. 让编辑器正确解析 `.astro` 文件（避免满屏报错）；
-2. 为 `astro:content` 这类虚拟模块提供类型提示。
-
-配置为 `extends: "astro/tsconfigs/base"`，另外开启 `strictNullChecks`（要求处理可能为空的情况）与 `allowJs`。`.astro` 文件 `---` 之间的代码完全可以只写普通 JavaScript，不写任何类型标注也能正常运行。
-
----
-
-## 三、快速开始
+本次验证环境：Node.js `v24.21.0`、npm `11.19.0`。本地已安装的 Astro `7.3.5` 声明要求 Node.js ≥ `22.12.0`、npm ≥ `9.6.5`；项目依赖范围为 `^7.3.5`，具体版本以 `package-lock.json` 为准。
 
 ```bash
-npm install        # 安装依赖到 node_modules/（首次或依赖变化后执行）
-npm run dev        # 启动开发服务器，默认 http://localhost:4321
-npm run build      # 构建到 dist/，这是最终要部署的内容
-npm run preview    # 本地预览 dist/ 中的构建产物
+npm ci
+npm run dev
+npm run build
+npm run preview
 ```
 
-**`dev` 与 `build` 的校验强度不同。** `dev` 为了速度跳过部分严格校验，`build` 会逐篇检查内容集合的 Front Matter（见第五节）。因此**以 `npm run build` 的结果为准**：`dev` 下能正常显示，不代表构建能通过。
+默认开发地址为 `http://localhost:4321/`。若端口不可用，可指定其他本地端口：
 
----
-
-## 四、目录结构
-
-```
-fa11leaf.github.io/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          推送 main 后自动构建并发布，见第七节
-├── public/                     原样复制进产物的文件，不参与构建处理
-│   ├── .nojekyll               供"分支发布"模式使用，见 7.4
-│   └── favicon.svg
-├── src/
-│   ├── assets/
-│   │   └── images/
-│   │       └── my_github_profile_picture.jpg   首页头像（全站唯一图片）
-│   ├── components/
-│   │   └── PostCard.astro      首页的单张文章卡片
-│   ├── content/
-│   │   └── posts/              文章正文，新增文章只需在此建 .md 文件
-│   │       └── my-first-web.md
-│   ├── layouts/
-│   │   └── BaseLayout.astro    全站外壳：head / header / nav / main / footer
-│   ├── pages/                  文件名即网址
-│   │   ├── index.astro         →  /
-│   │   ├── about.astro         →  /about
-│   │   └── posts/
-│   │       └── [id].astro      →  /posts/<文章 id>/
-│   ├── styles/
-│   │   └── global.css          全站唯一样式表，422 行
-│   └── content.config.ts       内容集合的定义与 schema 校验
-├── astro.config.mjs            站点地址与输出模式
-├── package.json                依赖清单与命令
-├── package-lock.json           锁定依赖精确版本；CI 据此判定使用 npm
-├── tsconfig.json               编辑器类型提示配置
-├── .gitignore                  忽略 node_modules/ 与 dist/
-├── .gitattributes              统一换行符为 LF，图片等按二进制处理
-├── LICENSE                     MIT
-└── README.md               	本文件
+```bash
+npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-### `src/` 与 `public/` 的分工
+`npm run build` 输出至 `dist/`。当前没有独立的类型检查命令；构建通过不等于完成 TypeScript 类型检查或浏览器视觉验收。
 
-这是最容易混淆的一处，判断依据是**是否需要被构建工具处理**：
+## 项目结构
 
-|          | `src/` 下的文件                              | `public/` 下的文件                      |
-| -------- | ---------------------------------------------- | ----------------------------------------- |
-| 处理方式 | 被读取、处理、打包                             | 原样复制到产物                            |
-| 引用方式 | `.astro` 中 `import`；`.md` 中用相对路径 | 以`/` 开头的站点路径                    |
-| 是否优化 | **会**（转 WebP、压缩、补生成尺寸属性）  | 不会                                      |
-| 文件名   | 变为`名字.哈希.webp`                         | 保持不变                                  |
-| 适用场景 | 需要优化的图片、样式、脚本                     | favicon、`robots.txt`、需固定网址的文件 |
+```text
+.github/workflows/deploy.yml      main 推送后的构建与 Pages 部署
+public/
+  favicon.svg
+  images/
+    backgrounds/                 通用轮播的预处理背景
+    edge-backgrounds/            首页贴边展示的独立图片
+    background-demo/             独立样板使用的两张图片
+scripts/
+  prepare-backgrounds.mjs        生成通用背景与清单
+  prepare-edge-backgrounds.mjs   生成首页独立图片与清单
+src/
+  assets/images/                 Astro 处理的头像资源
+  components/
+    PostCard.astro               文章卡片
+    BackgroundSlideshow.astro    关于页与文章页背景
+    EdgeBackgroundSlideshow.astro 首页自适应贴边背景
+  content/posts/                 Markdown 文章
+  data/
+    backgrounds.json             通用轮播清单
+    edge-backgrounds.json        首页轮播清单
+  layouts/BaseLayout.astro       布局、主题切换、导航和页脚
+  pages/
+    index.astro                  首页
+    about.astro                  关于页
+    background-demo.astro        独立背景样板
+    posts/[id].astro             文章详情模板
+  styles/global.css              全站布局与明暗主题
+  content.config.ts              文章元数据校验
 
----
+docs/
+  visual-update.md               视觉更新、回滚与验证历史
+  normalization/                规范化报告、路径映射及主进度
+  writing-manager/prompt.md      后续写作工具执行策划
+```
 
-## 五、内容与资源
+`.astro` 组件中包含 TypeScript 类型声明与客户端脚本；`tsconfig.json` 为编辑器和构建工具提供配置。源码、文章、静态背景和锁文件纳入 Git；`node_modules/`、`dist/`、`.astro/`、本地环境文件与临时日志由 `.gitignore` 排除。编辑规范见 `.editorconfig`。
 
-### 5.1 内容集合
+## 写文章
 
-定义在 `src/content.config.ts`。它由两部分组成：
-
-- **loader** 回答"文章从哪来"：
-
-  ```js
-  glob({ base: './src/content/posts', pattern: '**/*.{md,mdx}' })
-  ```
-
-  `base` 是相对**项目根目录**的路径，不是相对该配置文件。`.md` 与 `.mdx` 都会被收录。
-- **schema** 回答"一篇文章长什么样"：用 Zod 逐篇校验，不合规直接**构建失败**，而不是等到运行时白屏。
-
-### 5.2 Front Matter 字段
-
-每篇文章开头的 `---` 之间是元数据，字段规则由 schema 定义：
-
-| 字段            | 类型     | 必填 | 默认值    | 说明                                                          |
-| --------------- | -------- | ---- | --------- | ------------------------------------------------------------- |
-| `title`       | 文本     | 是   | —        | 文章标题                                                      |
-| `description` | 文本     | 是   | —        | 摘要，用于首页卡片与`<meta name="description">`             |
-| `pubDate`     | 日期     | 是   | —        | 写`2026-10-04` 或 `"2026-10-04"` 均可，最终转为 Date 对象 |
-| `tags`        | 文本数组 | 否   | `[]`    | 显示在文章页标题下方；为空时不渲染标签列表                    |
-| `draft`       | 布尔值   | 否   | `false` | 为`true` 时该文章不出现在首页列表中                         |
-
-字段名**区分大小写**：`pubDate` 写成 `pubdate` 会被视为未填写，从而构建失败。
-
-### 5.3 新增一篇文章
-
-**只需一步：在 `src/content/posts/` 下新建一个 `.md` 文件。**
+在 `src/content/posts/` 新建 `.md` 文件：
 
 ```markdown
 ---
 title: 文章标题
-description: 一句话摘要，显示在首页卡片上。
-pubDate: 2026-10-05
+description: 一句话摘要
+pubDate: 2026-12-10
 tags:
-  - 标签一
-  - 标签二
+  - 学习记录
+draft: false
 ---
 
-## 第一节
+## 正文
 
-正文从这里开始，用 Markdown 写。
+从这里开始写作。
 ```
 
-保存后：
+| 字段 | 规则 |
+| --- | --- |
+| `title` | 必填，文本 |
+| `description` | 必填，文本，用于卡片和页面描述 |
+| `pubDate` | 必填，可转换为日期，建议 `YYYY-MM-DD` |
+| `tags` | 可选，文本数组，默认 `[]` |
+| `draft` | 可选，布尔值，默认 `false` |
 
-- **网址自动生成**：`my-post.md` → `/posts/my-post/`
-- **首页卡片自动出现**，按 `pubDate` 从新到旧排序；日期相同时以标题按 `zh-CN` 排序兜底，保证每次构建顺序一致
-- **标签自动显示**在文章标题下方
-- **不需要改动任何 HTML、JavaScript 或 JSON 文件**
+`my-post.md` 生成 `/posts/my-post/`。首页过滤草稿，按日期倒序排列，同日按中文标题排序。
 
-### 5.4 图片：两条路径
+**草稿限制：目前详情页生成器没有过滤 `draft: true`。** 此标记只会从首页隐藏文章，不能阻止文章页面生成，也不能隐藏公开仓库中的原文。私密草稿应保存在仓库外。
 
-|          | `src/assets/images/`                         | `public/`                |
-| -------- | ---------------------------------------------- | -------------------------- |
-| 处理方式 | 构建期读取、压缩、转 WebP、重命名              | 原样复制                   |
-| 引用方式 | `.astro` 中 `import`；`.md` 中写相对路径 | 以`/` 开头的站点绝对路径 |
-| 是否优化 | 会                                             | 不会                       |
-| 适用     | 需要优化的配图                                 | favicon、需固定地址的文件  |
+内容加载规则包含 `.mdx`，但目前没有安装 MDX 集成；新增文章请使用普通 Markdown。首版路由为 `[id].astro`，新增文章暂时使用平铺目录，不依赖带斜杠的嵌套 ID。
 
-放在 `src/` 下时，`.md` 中的相对路径是**相对当前这个 `.md` 文件**、而非项目根目录计算的，这是最高频的错误来源：
+### 插入图片与视频
 
-```
-src/content/posts/xxx.md          ← 你正在写的文件
-src/assets/images/图片.png        ← 图片位置
+- 文章配图可放到 `src/assets/images/`，从文章目录引用：`../../assets/images/example.jpg`。
+- `public/` 文件原样复制到站点，通过 `/images/...` 等绝对站内路径引用。
+- 本地视频可放入 `public/videos/`，使用 `<video controls playsinline>` 引用；也可嵌入外部平台播放器。
 
-写法：../../assets/images/图片.png
-      ↑ 退到 src/content/，再退到 src/，然后进入 assets/
-```
+## 背景资源与调整
 
-数错层级会导致裂图，且本地不报错，只有构建时才会提示找不到文件。
+构建直接使用已提交的 WebP 和 JSON 清单，不需要访问原始照片目录。
 
-### 5.5 构建期处理的实证
+| 配置 | 位置 |
+| --- | --- |
+| 首页顺序、单双图、图片路径 | `src/data/edge-backgrounds.json` |
+| 内页轮播清单 | `src/data/backgrounds.json` |
+| 首页贴边、内侧渐隐、竖屏规则 | `src/components/EdgeBackgroundSlideshow.astro` |
+| 通用背景呈现 | `src/components/BackgroundSlideshow.astro` |
+| 明暗底色、粉色强调、卡片与导航透明度 | `src/styles/global.css` |
 
-本站目前唯一的图片资源是首页头像，可作为完整实例。
+当前首页共 12 组轮播。双图使用两个独立图片元素，通过 CSS 按高度与原比例展示；不再用固定宽度拼接图决定中间间距。单图保持覆盖显示。非竖图在双图布局中限制最大宽度，避免两侧相互覆盖。
 
-```
-源文件  src/assets/images/my_github_profile_picture.jpg            10,181 字节
-产物    dist/_astro/my_github_profile_picture.BYWNPHOL_2c41eq.webp   8,418 字节   （约 -17%）
-```
+重新处理原始素材时，从项目根目录按顺序运行：
 
-构建产物中生成的 `<img>` 标签：
-
-```html
-<img src="/_astro/my_github_profile_picture.BYWNPHOL_2c41eq.webp"
-     alt="Fa11Leaf 的头像"
-     loading="lazy"
-     decoding="async"
-     width="220"
-     height="220"
-     class="avatar">
+```bash
+node scripts/prepare-backgrounds.mjs "原始照片目录"
+node scripts/prepare-edge-backgrounds.mjs "原始照片目录"
 ```
 
-三点说明：
+脚本使用 `sharp`（当前可从 Astro 的依赖树解析），读取源图、校正方向、编码为 WebP 并去除 EXIF 元数据，不修改原图。脚本当前包含本次素材的文件名与分组；换素材时需同步调整脚本、清单和样板资源，不是通用自动选图工具。独立样板 `/background-demo/` 保留已确认的最初布局，不参与首页轮播。
 
-1. `loading="lazy"` 与 `decoding="async"` 由 Astro 自动补上——图片滚到视口才加载，且解码不阻塞渲染。
-2. `width` / `height` 取自源图的固有尺寸（220×220），作用是让浏览器提前预留位置，避免图片加载完成时页面跳动。它**不等于**最终显示尺寸：实际显示由 CSS 决定（`global.css` 中 `.avatar` 为 72×72 圆形，`object-fit: cover`）。
-3. `alt` 在这里是**显式传入**的——该头像在 `src/pages/index.astro` 中通过 `import` 引入后传给 `<Image />` 组件的 `alt` 属性。这与 Markdown 中 `![说明](路径)` 自动取 `alt` 的方式不同。
+## 发布
 
-> **一处现状说明**：文章正文目前尚未使用配图，因此 5.4 中"在 `.md` 里写相对路径"是本站的**约定**而非既有实例；写法本身有效，但当前仓库中没有可对照的用例。
+仓库 Pages 来源应设为 **GitHub Actions**。现有 `.github/workflows/deploy.yml` 配置：
 
----
+1. 向 `main` 推送或手动触发工作流。
+2. `actions/checkout@v7` 拉取源码，`withastro/action@v6` 安装依赖、构建并上传工件。
+3. 构建成功后，`actions/deploy-pages@v5` 发布至 GitHub Pages。
 
-## 六、页面、路由与渲染时机
+站点部署在 `https://fa11leaf.github.io/` 根路径；`astro.config.mjs` 设置 `site` 和静态输出，没有配置子路径 `base`。无需提交 `dist/`。
 
-### 6.1 基于文件的路由
+提交前检查具体文件，运行构建，再提交与推送。推送成功仅表示源码已上传；是否上线以对应提交的 [Actions 工作流](https://github.com/Fa11Leaf/fa11leaf.github.io/actions) 结果为准。
 
-`src/pages/` 下的文件名直接决定网址，无需任何路由配置：
+## 验证与后续工作
 
-| 源文件                         | 产出网址              | 说明                             |
-| ------------------------------ | --------------------- | -------------------------------- |
-| `src/pages/index.astro`      | `/`                 | 首页：头像 + 文章列表            |
-| `src/pages/about.astro`      | `/about`            | 关于页                           |
-| `src/pages/posts/[id].astro` | `/posts/<文章 id>/` | 动态路由，为每篇文章生成一个页面 |
+已完成本地构建、主要明暗主题/横竖屏布局检查，以及轮播状态的模拟回归。详细范围和历史见 [视觉更新记录](docs/visual-update.md)。实际 CPU/GPU、内存占用尚未量化。
 
-### 6.2 动态路由
+待完善：草稿路由过滤、合并前自动检查、标签聚合、RSS、搜索和分页。写作管理软件的开发任务仍为计划状态，不能将前台更新视为该软件已完成。
 
-方括号表示动态路由：它不是固定地址，而是一个模板。`getStaticPaths()` 向构建器提供"一共有哪些页面、每个页面对应什么数据"的清单，构建时 Astro 按清单把模板运行若干遍，每篇生成一个**真实存在**的 HTML 文件。
+相关记录：
 
-`post.id` 来自文件名，因此 `my-first-web.md` 对应 `/posts/my-first-web/`，其产物为 `dist/posts/my-first-web/index.html`。
-
-### 6.3 布局与组件
-
-- **`src/layouts/BaseLayout.astro`** —— 全站外壳（`<head>`、`<header>`、`<nav>`、`<main>`、`<footer>`）。页面自身的内容通过 `<slot />` 注入，外壳只维护一份。
-  - 导航项集中在 `navItems` 数组中，新增或修改导航只需改这一处；
-  - `aria-current="page"` 由布局根据 `Astro.url.pathname` 自动计算，不靠手工标记；
-  - `title` / `description` 由各页面作为参数传入，布局补上站点名后缀。
-- **`src/components/PostCard.astro`** —— 首页的单张文章卡片。参数类型为 `CollectionEntry<'posts'>`，即 `post.data` 下必有 schema 中声明的字段。
-
-### 6.4 渲染时机
-
-文章列表与正文均在**构建期**渲染为 HTML，浏览器不做任何填充工作。实测产物：
-
-| 产物文件                               | 体积       | 内容                                      |
-| -------------------------------------- | ---------- | ----------------------------------------- |
-| `dist/index.html`                    | 1,333 字节 | 含 1 张文章卡片，卡片是真实的`<a>` 标签 |
-| `dist/about/index.html`              | 1,231 字节 | 关于页                                    |
-| `dist/posts/my-first-web/index.html` | 1,037 字节 | 文章页                                    |
-
-三个页面均不包含用于填充内容的客户端脚本。全站样式表 `src/styles/global.css`（422 行）在构建后合并为 `dist/_astro/BaseLayout.BQC_RjkO.css`（4,131 字节），由布局统一引入。
-
----
-
-## 七、部署
-
-### 7.1 工作流
-
-站点由 `.github/workflows/deploy.yml` 自动部署。读该文件时关注以下要点：
-
-| 段落                         | 内容                                                        | 作用                                                                                                                |
-| ---------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `on.push.branches: [main]` | 仅`main` 分支推送时触发                                   | 推其他分支、开 Pull Request 都不会影响线上站点，可放心用分支做实验                                                  |
-| `on.workflow_dispatch`     | 允许手动触发                                                | 可在仓库 Actions 页面点 "Run workflow"                                                                              |
-| `permissions`              | `contents: read` / `pages: write` / `id-token: write` | 遵循最小权限原则，默认无权限，需要什么显式声明什么                                                                  |
-| `concurrency`              | `group: pages`，`cancel-in-progress: false`             | 同时只跑一个部署，新任务排队而非中断进行中的部署                                                                    |
-| `build` 任务               | `actions/checkout@v7` + `withastro/action@v6`           | 官方 Action 自动读取`package-lock.json` 判定使用 npm，依次执行 `npm ci` → `npm run build` → 上传 Pages 工件 |
-| `deploy` 任务              | `needs: build` + `actions/deploy-pages@v5`              | 发布工件，并把访问地址回填到 Actions 页面                                                                           |
-
-两个任务之间存在 `needs: build` 依赖，因此**构建失败就不会部署**。
-
-### 7.2 一次性设置
-
-仓库的 Pages 来源需要改为 **GitHub Actions**：仓库 Settings → Pages → Source → 选择 `GitHub Actions` 并保存。此项只需设置一次，但**顺序很重要**：
-
-1. **先**把 Source 改为 GitHub Actions；
-2. 在分支上提交并推送代码（不会触发部署，线上站点保持不变）；
-3. 开 Pull Request 审阅后合并到 `main` → 自动构建并发布。
-
-**顺序不能颠倒。** 若在 Source 尚未切换时就把 `main` 根目录换成 Astro 项目，Pages 仍会按"分支发布"模式读取根目录，而那里已没有 `index.html`，站点会变成 404 或异常页面。
-
-### 7.3 两条前置约束
-
-- **仓库必须位于根目录。** 仓库名 `Fa11Leaf.github.io` 是 GitHub Pages 的**用户站点专用名**（一个账号只能有一个），因此站点只能部署在该仓库根目录，网址为 [https://fa11leaf.github.io/](https://fa11leaf.github.io/)，没有子路径。这也是 `astro.config.mjs` 不需要配置 `base` 的原因。
-- **不要提交产物。** `node_modules/`（数百 MB、约九千个文件）与 `dist/` 均已写入 `.gitignore`——二者都能由源文件重新生成。提交前建议用 `git status --short` 逐项确认，不要直接 `git add -A`。
-
-### 7.4 关于 `public/.nojekyll`
-
-在"分支发布"模式下，GitHub 会用 Jekyll 处理文件，而 Jekyll 默认忽略所有以下划线开头的目录——`_astro/` 会被整个丢弃，导致 CSS 与图片全部 404，页面退化为无样式的裸 HTML。
-
-改用 Actions 发布后，工件是**原样部署**的，Jekyll 完全不参与，该文件已非必需。保留它是为了在必要时留一条退回分支发布的退路。
-
----
-
-## 八、已知限制与后续方向
-
-以下为当前版本有意未做的部分，逐条说明现状与取舍：
-
-| 项         | 现状   | 说明                                                                    |
-| ---------- | ------ | ----------------------------------------------------------------------- |
-| 标签页     | 未实现 | 文章页会显示标签，但没有按标签聚合的列表页                              |
-| 分页       | 未实现 | 文章数量少，首页一屏足够                                                |
-| RSS        | 未实现 | Astro 官方提供`@astrojs/rss` 集成，接入成本较低，属下一步备选         |
-| 响应式图片 | 未开启 | 开启后同一张图会生成多个尺寸，移动端更省流量，代价是构建变慢、产物变多  |
-| 搜索       | 未实现 | 静态站点做客户端搜索需引入额外方案（如 Pagefind），当前成本与收益不匹配 |
-
----
-
-## 九、许可
-
-本项目采用 **MIT License**，Copyright (c) 2026 Fa11Leaf。详见仓库根目录的 [`LICENSE`](LICENSE)。
+- [目录规范化记录](docs/normalization/normalization.md)
+- [人读主进度](docs/normalization/progress-human.md)
+- [AI 主进度](docs/normalization/progress-ai.json)
+- [写作管理工具策划](docs/writing-manager/prompt.md)

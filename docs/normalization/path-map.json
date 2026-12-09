@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "revision": 1,
+  "project_root": "D:/Fa11Leaf/Work/fa11leaf.github.io",
+  "migrations": [],
+  "reason": "现有 Astro 目录职责明确且命名合规，无需移动文件。",
+  "affected_references": [],
+  "rollback": [
+    "无路径迁移；逐项撤销本次配置修改，并仅移除本次新增文件，保留后续用户改动。"
+  ]
+}

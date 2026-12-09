@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.0",
+  "mode": "normalization",
+  "progress_files": {
+    "ai": "progress-ai.json",
+    "human": "progress-human.md"
+  },
+  "project": "Fa11Leaf Weblog",
+  "plan_version": "1.0",
+  "revision": 4,
+  "updated_at": "2026-10-29T20:19:46.9163068+08:00",
+  "overall_status": "planned",
+  "environment": {
+    "npm": "11.19.0",
+    "os": "Windows",
+    "node": "v24.21.0"
+  },
+  "requirements": [
+    {
+      "id": "NORM-REQ-001",
+      "description": "保留有效结构并检查目录规范",
+      "acceptance_ids": [
+        "NORM-ACC-001",
+        "NORM-ACC-002",
+        "NORM-ACC-003"
+      ],
+      "required": true
+    },
+    {
+      "id": "NORM-REQ-002",
+      "description": "完善 Git 忽略与编辑规范",
+      "acceptance_ids": [
+        "NORM-ACC-004"
+      ],
+      "required": true
+    },
+    {
+      "id": "NORM-REQ-003",
+      "description": "保存可交接记录",
+      "acceptance_ids": [
+        "NORM-ACC-005"
+      ],
+      "required": true
+    },
+    {
+      "id": "REQ-001",
+      "acceptance_ids": [
+        "ACC-001"
+      ],
+      "required": true,
+      "description": "环境与骨架"
+    },
+    {
+      "id": "REQ-002",
+      "acceptance_ids": [
+        "ACC-002"
+      ],
+      "required": true,
+      "description": "文章与草稿"
+    },
+    {
+      "id": "REQ-003",
+      "acceptance_ids": [
+        "ACC-003"
+      ],
+      "required": true,
+      "description": "附件与预览"
+    },
+    {
+      "id": "REQ-004",
+      "acceptance_ids": [
+        "ACC-004"
+      ],
+      "required": true,
+      "description": "Astro兼容修复"
+    },
+    {
+      "id": "REQ-005",
+      "acceptance_ids": [
+        "ACC-005",
+        "ACC-006"
+      ],
+      "required": true,
+      "description": "Git发布事务"
+    },
+    {
+      "id": "REQ-006",
+      "acceptance_ids": [
+        "ACC-007"
+      ],
+      "required": true,
+      "description": "部署追踪"
+    },
+    {
+      "id": "REQ-007",
+      "acceptance_ids": [
+        "ACC-008"
+      ],
+      "required": true,
+      "description": "边界与故障测试"
+    },
+    {
+      "id": "REQ-008",
+      "acceptance_ids": [
+        "ACC-009",
+        "ACC-010"
+      ],
+      "required": true,
+      "description": "集成与交接"
+    }
+  ],
+  "tasks": [
+    {
+      "evidence": "normalization.md",
+      "id": "NORM-TASK-001",
+      "status": "self_tested",
+      "changed_files": [
+        ".gitignore",
+        ".editorconfig",
+        "README.md",
+        "docs/normalization/"
+      ],
+      "summary": "检查并保留现有目录",
+      "next_action": null,
+      "requirement_ids": [
+        "NORM-REQ-001"
+      ]
+    },
+    {
+      "evidence": "normalization.md",
+      "id": "NORM-TASK-002",
+      "status": "self_tested",
+      "changed_files": [
+        ".gitignore",
+        ".editorconfig",
+        "README.md",
+        "docs/normalization/"
+      ],
+      "summary": "完善 .gitignore 并新增 .editorconfig",
+      "next_action": null,
+      "requirement_ids": [
+        "NORM-REQ-002"
+      ]
+    },
+    {
+      "evidence": "normalization.md",
+      "id": "NORM-TASK-003",
+      "status": "self_tested",
+      "changed_files": [
+        ".gitignore",
+        ".editorconfig",
+        "README.md",
+        "docs/normalization/"
+      ],
+      "summary": "生成报告和双进度",
+      "next_action": null,
+      "requirement_ids": [
+        "NORM-REQ-003"
+      ]
+    },
+    {
+      "summary": "环境与骨架",
+      "requirement_ids": [
+        "REQ-001"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-001",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "文章与草稿",
+      "requirement_ids": [
+        "REQ-002"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-002",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "附件与预览",
+      "requirement_ids": [
+        "REQ-003"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-003",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "Astro兼容修复",
+      "requirement_ids": [
+        "REQ-004"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-004",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "Git发布事务",
+      "requirement_ids": [
+        "REQ-005"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-005",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "部署追踪",
+      "requirement_ids": [
+        "REQ-006"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-006",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "边界与故障测试",
+      "requirement_ids": [
+        "REQ-007"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-007",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    },
+    {
+      "summary": "集成与交接",
+      "requirement_ids": [
+        "REQ-008"
+      ],
+      "status": "planned",
+      "evidence": [],
+      "id": "TASK-008",
+      "next_action": "按 prompt.md 执行，尚未开发",
+      "changed_files": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "LOCAL-001",
+      "path": "astro.config.mjs",
+      "conclusion": "沿用本地现有 Astro 静态站点配置"
+    }
+  ],
+  "decisions": [
+    "保留当前布局，不为统一命名迁移有效路径。"
+  ],
+  "artifacts": [
+    "normalization.md",
+    "path-map.json",
+    "progress-ai.json",
+    "progress-human.md",
+    "../writing-manager/prompt.md"
+  ],
+  "acceptance": [
+    {
+      "limitations": "自测，不包含线上与独立业务验收",
+      "evidence": "本次工具执行结果及 normalization.md",
+      "id": "NORM-ACC-001",
+      "actual_result": "自有目录命名检查通过，无中文名称或命名违规；包含 .github、docs、public、src 及其自有子目录。",
+      "criterion": "自有目录命名合规",
+      "executor_status": "pass",
+      "reviewer_status": "not_verified"
+    },
+    {
+      "limitations": "自测，不包含线上与独立业务验收",
+      "evidence": "本次工具执行结果及 normalization.md",
+      "id": "NORM-ACC-002",
+      "actual_result": "无移动或删除；原 20 个跟踪文件均存在；迁移映射为空。",
+      "criterion": "文件与映射完整",
+      "executor_status": "pass",
+      "reviewer_status": "not_verified"
+    },
+    {
+      "limitations": "自测，不包含线上与独立业务验收",
+      "evidence": "本次工具执行结果及 normalization.md",
+      "id": "NORM-ACC-003",
+      "actual_result": "无路径迁移、无导入修改；构建成功。",
+      "criterion": "无迁移引起的失效引用",
+      "executor_status": "pass",
+      "reviewer_status": "not_verified"
+    },
+    {
+      "limitations": "自测，不包含线上与独立业务验收",
+      "evidence": "本次工具执行结果及 normalization.md",
+      "id": "NORM-ACC-004",
+      "actual_result": "npm run build 退出码 0，生成 3 个页面；16 个应忽略与 12 个应保留路径全部通过；已跟踪忽略文件为 0。",
+      "criterion": "构建和 Git 规则检查通过",
+      "executor_status": "pass",
+      "reviewer_status": "not_verified"
+    },
+    {
+      "limitations": "自测，不包含线上与独立业务验收",
+      "evidence": "本次工具执行结果及 normalization.md",
+      "id": "NORM-ACC-005",
+      "actual_result": "报告、映射及双进度齐全，JSON 可解析，revision 和更新时间一致。",
+      "criterion": "交接记录完整一致",
+      "executor_status": "pass",
+      "reviewer_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-001",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-001",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-002",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-002",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-003",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-003",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-004",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-004",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-005",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-005",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-006",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-006",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-007",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-007",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-008",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-008",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-009",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-009",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    },
+    {
+      "limitations": "规划阶段未执行",
+      "evidence": [],
+      "actual_result": null,
+      "id": "ACC-010",
+      "criterion": "见 ../writing-manager/prompt.md 第4章 ACC-010",
+      "reviewer_status": "not_verified",
+      "executor_status": "not_verified"
+    }
+  ],
+  "blockers": [],
+  "next_actions": [
+    "用户授权开发后核实目录、环境和Git配置，开始 TASK-001"
+  ],
+  "change_log": [
+    {
+      "revision": 1,
+      "summary": "完成目录检查、Git/编辑规范、构建与交接记录",
+      "date": "2026-10-27T22:17:29+08:00"
+    },
+    {
+      "date": "2026-10-29T20:16:51.2881151+08:00",
+      "revision": 2,
+      "summary": "策划第1、2章已保存；未开发"
+    },
+    {
+      "revision": 3,
+      "date": "2026-10-29T20:18:22.3774498+08:00",
+      "summary": "策划第3、4章已保存"
+    },
+    {
+      "revision": 4,
+      "summary": "策划六章完成，追加8项planned任务和10项未验证验收，保留规范化历史",
+      "date": "2026-10-29T20:19:46.9163068+08:00"
+    }
+  ],
+  "normalization": {
+    "path_map_file": "path-map.json",
+    "project_root": "D:/Fa11Leaf/Work/fa11leaf.github.io",
+    "rollback": "见 normalization.md 回退章节",
+    "conventions": [
+      "保留现有 Astro 结构",
+      "自有目录英文 ASCII 小写"
+    ],
+    "checks": [
+      {
+        "id": "NORM-ACC-001",
+        "criterion": "自有目录命名合规",
+        "actual_result": "自有目录命名检查通过，无中文名称或命名违规；包含 .github、docs、public、src 及其自有子目录。",
+        "status": "pass",
+        "evidence": "本次工具执行结果及 normalization.md"
+      },
+      {
+        "id": "NORM-ACC-002",
+        "criterion": "文件与映射完整",
+        "actual_result": "无移动或删除；原 20 个跟踪文件均存在；迁移映射为空。",
+        "status": "pass",
+        "evidence": "本次工具执行结果及 normalization.md"
+      },
+      {
+        "id": "NORM-ACC-003",
+        "criterion": "无迁移引起的失效引用",
+        "actual_result": "无路径迁移、无导入修改；构建成功。",
+        "status": "pass",
+        "evidence": "本次工具执行结果及 normalization.md"
+      },
+      {
+        "id": "NORM-ACC-004",
+        "criterion": "构建和 Git 规则检查通过",
+        "actual_result": "npm run build 退出码 0，生成 3 个页面；16 个应忽略与 12 个应保留路径全部通过；已跟踪忽略文件为 0。",
+        "status": "pass",
+        "evidence": "本次工具执行结果及 normalization.md"
+      },
+      {
+        "id": "NORM-ACC-005",
+        "criterion": "交接记录完整一致",
+        "actual_result": "报告、映射及双进度齐全，JSON 可解析，revision 和更新时间一致。",
+        "status": "pass",
+        "evidence": "本次工具执行结果及 normalization.md"
+      }
+    ],
+    "scope": "自有目录与版本控制配置",
+    "excluded_paths": [
+      ".git",
+      "node_modules",
+      ".astro",
+      "dist"
+    ]
+  },
+  "planning": {
+    "plan_file": "../writing-manager/prompt.md",
+    "status": "complete",
+    "completed_sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "implementation_status": "planned"
+  },
+  "modes": [
+    "normalization",
+    "planning"
+  ]
+}
