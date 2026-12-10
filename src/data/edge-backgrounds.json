@@ -1,18 +1,6 @@
 [
   {
     "layout": "pair",
-    "images": [
-      {
-        "url": "/images/edge-backgrounds/img_1977.webp",
-        "width": 874,
-        "height": 1600
-      },
-      {
-        "url": "/images/edge-backgrounds/img_3299.webp",
-        "width": 720,
-        "height": 1600
-      }
-    ],
     "sources": [
       "IMG_1977.JPG",
       "IMG_3299.JPG"
@@ -20,50 +8,30 @@
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-01.webp",
-    "mobile": "/images/backgrounds/split-01-mobile.webp",
     "sources": [
       "IMG_1779.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-02.webp",
-    "mobile": "/images/backgrounds/split-02-mobile.webp",
     "sources": [
       "IMG_1837.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-03.webp",
-    "mobile": "/images/backgrounds/split-03-mobile.webp",
     "sources": [
       "IMG_1863.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-05.webp",
-    "mobile": "/images/backgrounds/split-05-mobile.webp",
     "sources": [
       "IMG_1978.JPG"
     ]
   },
   {
     "layout": "pair",
-    "images": [
-      {
-        "url": "/images/edge-backgrounds/img_1727.webp",
-        "width": 1667,
-        "height": 1600
-      },
-      {
-        "url": "/images/edge-backgrounds/img_2061.webp",
-        "width": 1280,
-        "height": 1280
-      }
-    ],
     "sources": [
       "IMG_1727.JPG",
       "IMG_2061.JPG"
@@ -71,18 +39,6 @@
   },
   {
     "layout": "pair",
-    "images": [
-      {
-        "url": "/images/edge-backgrounds/img_2060.webp",
-        "width": 1028,
-        "height": 1600
-      },
-      {
-        "url": "/images/edge-backgrounds/img_3063.webp",
-        "width": 889,
-        "height": 1600
-      }
-    ],
     "sources": [
       "IMG_2060.JPG",
       "IMG_3063.JPG"
@@ -90,50 +46,30 @@
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-08.webp",
-    "mobile": "/images/backgrounds/split-08-mobile.webp",
     "sources": [
       "IMG_2526.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-09.webp",
-    "mobile": "/images/backgrounds/split-09-mobile.webp",
     "sources": [
       "IMG_2460.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-10.webp",
-    "mobile": "/images/backgrounds/split-10-mobile.webp",
     "sources": [
       "IMG_2525.JPG"
     ]
   },
   {
     "layout": "full",
-    "desktop": "/images/backgrounds/split-11.webp",
-    "mobile": "/images/backgrounds/split-11-mobile.webp",
     "sources": [
       "IMG_2527.JPG"
     ]
   },
   {
     "layout": "pair",
-    "images": [
-      {
-        "url": "/images/edge-backgrounds/img_3250.webp",
-        "width": 1849,
-        "height": 1387
-      },
-      {
-        "url": "/images/edge-backgrounds/img_3251.webp",
-        "width": 1850,
-        "height": 1388
-      }
-    ],
     "sources": [
       "IMG_3250.JPG",
       "IMG_3251.JPG"

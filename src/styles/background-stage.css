@@ -1,0 +1,13 @@
+.scene-stage {position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--scene-background,var(--theme-surface));}
+.scene-stage::after {content:'';position:absolute;inset:0;background:var(--glass-tint);pointer-events:none;}
+.scene-layer {position:absolute;inset:0;overflow:hidden;background:var(--scene-background,var(--theme-surface));}
+.scene-slot {position:absolute;overflow:hidden;}
+.scene-slot[hidden] {display:none;}
+.scene-slot img {position:absolute;display:block;max-width:none;filter:blur(3px);user-select:none;}
+.scene-layer[data-template='pair'] .scene-slot:first-child {mask-image:linear-gradient(to right,#000 65%,transparent);}
+.scene-layer[data-template='pair'] .scene-slot:nth-child(2) {mask-image:linear-gradient(to left,#000 65%,transparent);}
+.scene-layer[data-template='framed'] .scene-slot {border-radius:16px;}
+.scene-incoming {opacity:0;}
+.is-fading .scene-incoming {opacity:1;transition:opacity 1s ease-in-out;}
+@media(prefers-reduced-motion:reduce){.is-fading .scene-incoming{transition:none;}}
+.scene-crop {position:absolute;overflow:hidden;}

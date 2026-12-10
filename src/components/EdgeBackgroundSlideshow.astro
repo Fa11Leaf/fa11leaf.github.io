@@ -1,92 +1,15 @@
 ---
-import slides from '../data/edge-backgrounds.json';
-const first = slides[0];
-const left = first.images![0];
-const right = first.images![1];
-const transparent = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+import assets from '../data/background-library.json';
+import legacy from '../data/edge-backgrounds.json';
+import { defaults } from '../lib/background-preferences';
+import '../styles/background-stage.css';
+const first = defaults(assets, legacy).landscape[0];
+const initial = first.slots.map(s => assets.find(a => a.id === s.assetId)!);
 ---
-<div class="edge-background" data-edge-background={JSON.stringify(slides)} aria-hidden="true">
-  <div class="edge-layer edge-current" data-layout="pair">
-    <picture><source media="(max-aspect-ratio: 6/5)" srcset={left.url} /><img class="edge-image edge-left" src={left.url} width={left.width} height={left.height} alt="" fetchpriority="high" decoding="async" /></picture>
-    <picture><source media="(max-aspect-ratio: 6/5)" srcset={transparent} /><img class="edge-image edge-right" src={right.url} width={right.width} height={right.height} alt="" decoding="async" /></picture>
+<div class="scene-stage" data-background-player aria-hidden="true">
+  <div class="scene-layer scene-current" data-template={first.template} data-scene-id={first.id}>
+    {initial.map((a,i)=><div class="scene-slot" style={`top:0;${i?'right:0':'left:0'};height:100%;width:${a.width/a.height*100}vh`}><img src={a.url} data-asset-id={a.id} style="width:100%;height:100%;top:0;left:0" alt="" decoding="async" fetchpriority={i?'auto':'high'} /></div>)}
   </div>
-  <div class="edge-layer edge-incoming" data-layout="pair">
-    <picture><source media="(max-aspect-ratio: 6/5)" /><img class="edge-image edge-left" alt="" decoding="async" /></picture>
-    <picture><source media="(max-aspect-ratio: 6/5)" srcset={transparent} /><img class="edge-image edge-right" alt="" decoding="async" /></picture>
-  </div>
+  <div class="scene-layer scene-incoming"><div class="scene-slot"><img alt="" decoding="async" /></div><div class="scene-slot"><img alt="" decoding="async" /></div></div>
 </div>
-<script>
-  type Slide = { layout: string; images?: {url: string; width: number; height: number}[]; desktop?: string; mobile?: string; };
-  const root = document.querySelector<HTMLElement>('[data-edge-background]');
-  if (root) {
-    const slides: Slide[] = JSON.parse(root.dataset.edgeBackground || '[]');
-    const current = root.querySelector<HTMLElement>('.edge-current')!;
-    const incoming = root.querySelector<HTMLElement>('.edge-incoming')!;
-    const portrait = matchMedia('(max-aspect-ratio: 6/5)');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let index = 0, candidate = 0, generation = 0;
-    let fading = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    function apply(layer: HTMLElement, slide: Slide) {
-      layer.dataset.layout = slide.layout;
-      const images = layer.querySelectorAll<HTMLImageElement>('img');
-      const sources = layer.querySelectorAll<HTMLSourceElement>('source');
-      images[0].src = slide.layout === 'pair' ? slide.images![0].url : slide.desktop!;
-      sources[0].srcset = slide.layout === 'pair' ? slide.images![0].url : slide.mobile!;
-      if (slide.layout === 'pair') images[1].src = slide.images![1].url;
-      else images[1].removeAttribute('src');
-      // Natural image dimensions determine width at a fixed viewport height.
-      images.forEach(image => { image.removeAttribute('width'); image.removeAttribute('height'); });
-    }
-    function settle() {
-      if (!fading) return;
-      apply(current, slides[candidate]);
-      index = candidate;
-      root!.classList.remove('is-fading');
-      fading = false;
-    }
-    function sync() {
-      clearTimeout(timer);
-      generation++;
-      settle();
-      if (!reduced.matches && !document.hidden && slides.length > 1) timer = setTimeout(advance, 12000);
-    }
-    async function advance() {
-      const token = generation;
-      const next = (index + 1) % slides.length;
-      apply(incoming, slides[next]);
-      try {
-        const images = incoming.querySelectorAll<HTMLImageElement>('img');
-        await images[0].decode();
-        if (slides[next].layout === 'pair' && !portrait.matches) await images[1].decode();
-        if (token !== generation || document.hidden || reduced.matches) return;
-        candidate = next;
-        fading = true;
-        root!.classList.add('is-fading');
-        timer = setTimeout(() => { settle(); sync(); }, 1000);
-      } catch { if (token === generation) sync(); }
-    }
-    document.addEventListener('visibilitychange', sync);
-    portrait.addEventListener('change', sync);
-    reduced.addEventListener('change', sync);
-    sync();
-  }
-</script>
-<style>
-  .edge-background { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; background: var(--theme-surface); }
-  .edge-background::after { content: ''; position: absolute; inset: 0; background: var(--glass-tint); }
-  .edge-layer { position: absolute; inset: 0; overflow: hidden; background: var(--theme-surface); }
-  .edge-layer picture { display: contents; }
-  .edge-image { display: block; position: absolute; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: blur(3px); }
-  .edge-right { display: none; }
-  .edge-layer[data-layout='pair'] .edge-image { width: auto; max-width: 48%; object-fit: contain; }
-  .edge-layer[data-layout='pair'] .edge-left { left: 0; mask-image: linear-gradient(to right, #000 65%, transparent); }
-  .edge-layer[data-layout='pair'] .edge-right { right: 0; display: block; mask-image: linear-gradient(to left, #000 65%, transparent); }
-  .edge-incoming { opacity: 0; }
-  .is-fading .edge-incoming { opacity: 1; transition: opacity 1s ease-in-out; }
-  @media (max-aspect-ratio: 6/5) {
-    .edge-layer[data-layout='pair'] .edge-right { display: none; }
-    .edge-layer[data-layout='pair'] .edge-left { width: 100%; max-width: none; object-fit: cover; object-position: center top; mask-image: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .is-fading .edge-incoming { transition: none; } }
-</style>
+<script>import '../scripts/background-player';</script>

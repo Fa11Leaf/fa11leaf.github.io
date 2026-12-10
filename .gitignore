@@ -40,3 +40,6 @@ Thumbs.db
 Desktop.ini
 
 # Keep package-lock.json, source assets, and project documentation versioned.
+
+# Local-only background editor, experiments, generators and verification records
+/.local/

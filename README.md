@@ -11,10 +11,10 @@
 - 首页由个人名片、介绍、关键词和文章卡片组成；标语岛已移除。
 - 浅色主题以白色为底，深色主题以藏青色 `#14243c` 为底，粉色作为强调色。初始跟随系统，手动切换后保存选择。
 - 顶部导航固定在窗口顶部，背景不透明度仅比普通内容岛高 2 个百分点；底栏是页面末尾独立的圆角岛，随页面滚动。
-- 首页采用类似 Steam 个人资料页的背景：双图独立贴住窗口两侧，中间留白随窗口宽度变化。宽高比不大于 `6/5` 时只展示左图。
+- 全站采用类似 Steam 个人资料页的背景：双图独立贴住窗口两侧，中间留白随窗口宽度变化。宽高比不大于 `6/5` 时切换到独立的竖版轮播列表（默认单图）；横竖切换采用 1 秒交叉淡化，各自记住播放位置。
 - 单图背景与双图背景共同参与轮播，静态展示 12 秒，随后用 1 秒淡入淡出切换。照片轻度模糊 `3px`，覆盖 10% 主题色遮罩。
 - 无鼠标跟随、粒子或逐帧 JavaScript 动画；页面进入后台、系统开启“减少动态效果”时暂停轮播。没有手动暂停按钮。
-- 关于页和文章页沿用另一套背景轮播；文章内容在构建时生成 HTML，无需运行浏览器脚本才能阅读。
+- 关于页和文章页使用相同的新素材库及背景播放器；文章内容在构建时生成 HTML，无需运行浏览器脚本才能阅读。
 
 当前仅开发博客前台。Vue 3 写作管理界面、本地发布服务属于[后续策划](docs/writing-manager/prompt.md)，尚未实现。
 
@@ -43,36 +43,28 @@ npm run dev -- --host 127.0.0.1 --port 5173
 .github/workflows/deploy.yml      main 推送后的构建与 Pages 部署
 public/
   favicon.svg
-  images/
-    backgrounds/                 通用轮播的预处理背景
-    edge-backgrounds/            首页贴边展示的独立图片
-    background-demo/             独立样板使用的两张图片
-scripts/
-  prepare-backgrounds.mjs        生成通用背景与清单
-  prepare-edge-backgrounds.mjs   生成首页独立图片与清单
+  images/library/                16张独立WebP背景，唯一背景素材目录
 src/
-  assets/images/                 Astro 处理的头像资源
+  assets/images/                 Astro处理的头像与文章资源
   components/
     PostCard.astro               文章卡片
-    BackgroundSlideshow.astro    关于页与文章页背景
-    EdgeBackgroundSlideshow.astro 首页自适应贴边背景
-  content/posts/                 Markdown 文章
+    EdgeBackgroundSlideshow.astro 自适应背景
+  content/posts/                 Markdown文章
   data/
-    backgrounds.json             通用轮播清单
-    edge-backgrounds.json        首页轮播清单
+    background-library.json      素材路径及尺寸
+    edge-backgrounds.json        默认方案分组与旧配置迁移依据
+  lib/background-preferences.ts  配置校验、迁移、裁剪与配色
+  scripts/background-player.ts   双方向轮播与交叉淡化
   layouts/BaseLayout.astro       布局、主题切换、导航和页脚
   pages/
     index.astro                  首页
     about.astro                  关于页
-    background-demo.astro        独立背景样板
     posts/[id].astro             文章详情模板
-  styles/global.css              全站布局与明暗主题
+  styles/                        全站布局、主题与背景样式
   content.config.ts              文章元数据校验
-
 docs/
-  visual-update.md               视觉更新、回滚与验证历史
-  normalization/                规范化报告、路径映射及主进度
-  writing-manager/prompt.md      后续写作工具执行策划
+  normalization/                 规范化报告、路径映射及主进度
+  writing-manager/prompt.md       后续写作工具执行策划
 ```
 
 `.astro` 组件中包含 TypeScript 类型声明与客户端脚本；`tsconfig.json` 为编辑器和构建工具提供配置。源码、文章、静态背景和锁文件纳入 Git；`node_modules/`、`dist/`、`.astro/`、本地环境文件与临时日志由 `.gitignore` 排除。编辑规范见 `.editorconfig`。
@@ -122,22 +114,18 @@ draft: false
 
 | 配置 | 位置 |
 | --- | --- |
-| 首页顺序、单双图、图片路径 | `src/data/edge-backgrounds.json` |
-| 内页轮播清单 | `src/data/backgrounds.json` |
-| 首页贴边、内侧渐隐、竖屏规则 | `src/components/EdgeBackgroundSlideshow.astro` |
-| 通用背景呈现 | `src/components/BackgroundSlideshow.astro` |
+| 初始方案分组（及旧版配置迁移依据） | `src/data/edge-backgrounds.json` |
+| 16张独立素材及尺寸 | `src/data/background-library.json` |
+| 全站轮播、横竖版切换 | `src/scripts/background-player.ts` |
+| 配置校验、迁移、裁剪、构图与配色 | `src/lib/background-preferences.ts` |
+| 背景呈现 | `src/components/EdgeBackgroundSlideshow.astro`、`src/styles/background-stage.css` |
 | 明暗底色、粉色强调、卡片与导航透明度 | `src/styles/global.css` |
 
-当前首页共 12 组轮播。双图使用两个独立图片元素，通过 CSS 按高度与原比例展示；不再用固定宽度拼接图决定中间间距。单图保持覆盖显示。非竖图在双图布局中限制最大宽度，避免两侧相互覆盖。
+横版与竖版各有12个默认方案，采用两套独立列表。双图使用独立图片元素贴住窗口两侧，中间留白随视口宽度变化；单图覆盖显示。每套静态展示12秒，随后1秒淡入淡出。宽高比不大于6/5时使用竖版列表。
 
-重新处理原始素材时，从项目根目录按顺序运行：
+仓库仅保留新的16张独立WebP背景。旧的预拼接、手机裁切版与样板副本已删除；头像及文章资源继续保留。清单和已提交图片足以构建站点，无需原始照片或本地工具。
 
-```bash
-node scripts/prepare-backgrounds.mjs "原始照片目录"
-node scripts/prepare-edge-backgrounds.mjs "原始照片目录"
-```
-
-脚本使用 `sharp`（当前可从 Astro 的依赖树解析），读取源图、校正方向、编码为 WebP 并去除 EXIF 元数据，不修改原图。脚本当前包含本次素材的文件名与分组；换素材时需同步调整脚本、清单和样板资源，不是通用自动选图工具。独立样板 `/background-demo/` 保留已确认的最初布局，不参与首页轮播。
+调整页入口已移除。背景调整工具、布局样板、素材生成脚本和调试验证记录移至`.local/`，由Git忽略；本地文件存在时仅开发模式注册工具路由，正式构建不生成调整页或样板页。Astro开发工具栏关闭。
 
 ## 发布
 
@@ -153,7 +141,7 @@ node scripts/prepare-edge-backgrounds.mjs "原始照片目录"
 
 ## 验证与后续工作
 
-已完成本地构建、主要明暗主题/横竖屏布局检查，以及轮播状态的模拟回归。详细范围和历史见 [视觉更新记录](docs/visual-update.md)。实际 CPU/GPU、内存占用尚未量化。
+已完成本地构建、主要明暗主题/横竖屏布局检查，以及轮播状态的模拟回归。本地验证记录保存在Git忽略目录中。实际 CPU/GPU、内存占用尚未量化。
 
 待完善：草稿路由过滤、合并前自动检查、标签聚合、RSS、搜索和分页。写作管理软件的开发任务仍为计划状态，不能将前台更新视为该软件已完成。
 

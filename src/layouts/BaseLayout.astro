@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import BackgroundSlideshow from '../components/BackgroundSlideshow.astro';
 import EdgeBackgroundSlideshow from '../components/EdgeBackgroundSlideshow.astro';
 interface Props { title: string; description: string; }
 const { title, description } = Astro.props;
@@ -24,7 +23,7 @@ const navItems = [{ href: '/', label: '首页' }, { href: '/about/', label: '关
     </script>
   </head>
   <body class:list={{ 'reading-page': currentPath !== '/' }}>
-    {currentPath === '/' ? <EdgeBackgroundSlideshow /> : <BackgroundSlideshow />}
+    {currentPath !== '/background-settings' && <EdgeBackgroundSlideshow />}
     <a class="skip-link" href="#main-content">跳到主要内容</a>
     <header class="site-header"><div class="container header-inner">
       <a class="site-title" href="/"><span class="brand-mark" aria-hidden="true">F.</span>Fa11Leaf <span class="brand-subtitle">/ Weblog</span></a>

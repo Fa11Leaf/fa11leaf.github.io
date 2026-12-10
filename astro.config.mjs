@@ -7,6 +7,8 @@
 // ============================================================
 
 import { defineConfig } from 'astro/config';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   // site：站点的最终完整网址。
@@ -24,6 +26,23 @@ export default defineConfig({
   // 访客拿到的就是完整的 HTML，不需要等服务端或浏览器执行 JS。
   // 这正是 S2 做不到的事（S2 必须等浏览器跑完 fetch 才有内容）。
   output: 'static',
+  devToolbar: { enabled: false },
+  // Local tools are optional, ignored by Git, and injected only for astro dev.
+  integrations: [{
+    name: 'local-background-tools',
+    hooks: {
+      'astro:config:setup': ({ command, injectRoute }) => {
+        if (command !== 'dev') return;
+        for (const [pattern, file] of [
+          ['/background-settings', './.local/background-studio/settings.astro'],
+          ['/background-demo', './.local/background-studio/demo.astro'],
+        ]) {
+          const entrypoint = fileURLToPath(new URL(file, import.meta.url));
+          if (existsSync(entrypoint)) injectRoute({ pattern, entrypoint });
+        }
+      },
+    },
+  }],
 
   // markdown：Markdown 怎么被转换成 HTML。
   // theme 决定代码块的语法高亮配色。Astro 的默认值是 github-dark——
