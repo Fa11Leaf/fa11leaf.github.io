@@ -1,0 +1,9 @@
+---
+import {getCollection} from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+const posts=(await getCollection('posts')).filter(p=>!p.data.draft).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()||a.data.title.localeCompare(b.data.title,'zh-CN'));
+---
+<BaseLayout title="日志" description="学习、实践与日常的文章归档。">
+ <section class="posts-section logs-page"><header class="section-heading"><div><span class="eyebrow">THE JOURNAL</span><h1>日志</h1></div><span class="list-status">共 {posts.length} 篇文章</span></header><div class="post-list">{posts.map(post=><PostCard post={post} />)}</div>{!posts.length&&<p class="panel">还没有公开文章。</p>}</section>
+</BaseLayout>
