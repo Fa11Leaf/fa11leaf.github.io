@@ -1,7 +1,7 @@
 ---
 title: 《从代码到实物》中期项目
 description: 在 SolidWorks 里装配的时候怎么没发现有这么多线……
-pubDate: 2026-12-18
+pubDate: 2026-11-25
 tags:
   - 从代码到实物
   - 3D打印

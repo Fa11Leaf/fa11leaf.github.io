@@ -36,6 +36,8 @@ export default defineConfig({
         for (const [pattern, file] of [
           ['/background-settings', './.local/background-studio/settings.astro'],
           ['/background-demo', './.local/background-studio/demo.astro'],
+          ['/rain-preview/arc', './.local/rain-preview/arc.astro'],
+          ['/rain-preview/layers', './.local/rain-preview/layers.astro'],
         ]) {
           const entrypoint = fileURLToPath(new URL(file, import.meta.url));
           if (existsSync(entrypoint)) injectRoute({ pattern, entrypoint });

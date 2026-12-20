@@ -2,21 +2,23 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PostCard from '../components/PostCard.astro';
+import homePhoto from '../assets/images/home-photo.webp';
+import RecentPosts from '../components/RecentPosts.astro';
 import avatar from '../assets/images/my_github_profile_picture.jpg';
 const posts = (await getCollection('posts')).filter(post => !post.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.data.title.localeCompare(b.data.title, 'zh-CN'));
-const tags = [...new Set(posts.flatMap(post => post.data.tags))];
+
 ---
 <BaseLayout title="首页" description="黄睿竣的个人博客，记录学习与折腾设备的过程。">
   <div class="bento-grid">
+  <div class="home-top-row">
     <section class="panel profile-card" aria-labelledby="profile-title">
       <div class="profile-top"><Image class="avatar" src={avatar} alt="Fa11Leaf 的头像" loading="eager" /><span class="profile-label">学习 · 记录 · 探索</span></div>
       <div><p class="eyebrow">你好，我是</p><h1 id="profile-title">Fa11Leaf<span>黄睿竣</span></h1><p class="profile-bio">西南交通大学 · 大功率半导体科学与工程专业<br />这里记录我的学习过程，也记录我折腾各种设备的过程。</p></div>
       <div class="profile-bottom"><div class="profile-count"><strong>{posts.length}</strong><span>篇文章</span></div><div class="social-links"><a href="https://github.com/Fa11Leaf">GitHub</a><a href="/about/">关于我</a></div></div>
     </section>
-    <section class="landscape-card" aria-labelledby="landscape-title"><div class="landscape-caption"><span class="eyebrow">A MOMENT OF QUIET</span><h2 id="landscape-title">山色有无中</h2><p>学习之外，也看看远处的风景。</p></div></section>
-    <section class="panel journal-card"><span class="eyebrow">ABOUT THIS SPACE</span><h2>一点学习，一点折腾。</h2><p>从第一行 HTML 开始，记录大学里的学习与实践，也留下一些自己的想法。</p><a class="text-link" href="/about/">认识这个小站</a></section>
-    <section class="panel topics-card"><span class="eyebrow">IN MY NOTEBOOK</span><h2>记录的关键词</h2><div class="topic-tags"><span>专业学习</span><span>设备折腾</span>{tags.map(tag => <span>{tag}</span>)}</div><p class="muted">持续学习，也持续更新。</p></section>
+    <figure class="home-photo-island"><Image src={homePhoto} alt="纪念馆墙面上的长征主题文字" widths={[360,600,900]} sizes="(max-width: 700px) 90vw, 300px" loading="eager" /></figure>
   </div>
-  <section class="section posts-section" id="posts" aria-labelledby="posts-title"><div class="section-heading"><div><span class="eyebrow">THE JOURNAL</span><h2 id="posts-title">最近的记录</h2></div><span class="list-status">共 {posts.length} 篇文章</span></div><div class="post-list">{posts.map(post => <PostCard post={post} />)}</div></section>
+    <section class="panel journal-card"><span class="eyebrow">ABOUT THIS SPACE</span><h2>一点学习，一点折腾。</h2><p>从第一行 HTML 开始，记录大学里的学习与实践，也留下一些自己的想法。</p><a class="text-link" href="/about/">认识这个小站</a></section>
+    <RecentPosts posts={posts.slice(0,5)} />
+  </div>
 </BaseLayout>

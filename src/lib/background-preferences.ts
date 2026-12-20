@@ -67,6 +67,7 @@ export function chooseOrientationScene(p:Preferences,id:string,mode:Orientation)
 
 function rgb(hex:string){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
 export function applyPalette(element:HTMLElement,p:Palette,theme:Theme){
+ if(element===document.documentElement&&element.dataset.atmosphere==='storm')p=theme==='dark'?{background:'#111d2b',theme:'#1c2a3a',accent:'#d7a8bb'}:{background:'#aec3d7',theme:'#d2e1ef',accent:'#86475f'};
  const c=rgb(p.theme),a=rgb(p.accent),dark=c[0]*.2126+c[1]*.7152+c[2]*.0722<140;
  const values:Record<string,string>={'--scene-background':p.background,'--glass-tint':'rgba('+c+',.1)','--theme-surface':p.theme,'--color-bg':p.background,'--color-border':p.theme,'--color-accent':p.accent,'--panel-surface':`rgba(${c},.86)`,'--profile-surface':`rgba(${c},.76)`,'--reading-surface':`rgba(${c},.97)`,'--header-surface':`rgba(${c},.88)`,'--soft-surface':`rgba(${a},.15)`,'--color-text':dark?'#edf2fa':'#182b49','--color-text-muted':dark?'#b8c6d9':'#53657e','--color-surface':dark?'#20334d':'#edf1f6','--color-code-text':dark?'#d4e0f0':'#263b56'};
  for(const [key,value]of Object.entries(values))element.style.setProperty(key,value);

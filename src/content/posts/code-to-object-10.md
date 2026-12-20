@@ -1,7 +1,7 @@
 ---
 title: 《从代码到实物》10｜PCB设计
 description: 如果重新做一次摇头灯，我想先给它画块板子。
-pubDate: 2026-12-20
+pubDate: 2026-12-02
 tags: [从代码到实物, PCB设计]
 ---
 

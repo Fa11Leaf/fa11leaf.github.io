@@ -1,0 +1,19 @@
+---
+import type {CollectionEntry} from 'astro:content';
+interface Props {posts:CollectionEntry<'posts'>[]}
+const {posts}=Astro.props;
+---
+<section class="panel recent-posts" aria-labelledby="recent-title" data-recent-posts>
+ <div class="recent-heading"><span class="eyebrow">LATEST ENTRIES</span><a href="/logs/">全部日志 →</a></div>
+ <h2 id="recent-title">最近的文章</h2>
+ <div class="recent-slides">{posts.map((post,i)=><article hidden={i!==0} class="recent-slide"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toISOString().slice(0,10)}</time><h3><a href={`/posts/${post.id}/`}>{post.data.title}</a></h3><p>{post.data.description}</p></article>)}{!posts.length&&<p>还没有公开文章。</p>}</div>
+ {posts.length>1&&<div class="recent-controls"><button type="button" data-step="-1" aria-label="上一篇">←</button><span data-position>1 / {posts.length}</span><button type="button" data-step="1" aria-label="下一篇">→</button></div>}
+</section>
+<script>
+ const root=document.querySelector<HTMLElement>('[data-recent-posts]');
+ if(root){const slides=[...root.querySelectorAll<HTMLElement>('.recent-slide')];let index=0,timer:ReturnType<typeof setTimeout>|undefined,hover=false,focus=false;const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ function schedule(){clearTimeout(timer);if(slides.length>1&&!document.hidden&&!reduced.matches&&!hover&&!focus)timer=setTimeout(()=>show(index+1),6500);}
+ function show(next:number){index=(next+slides.length)%slides.length;slides.forEach((s,i)=>s.hidden=i!==index);const position=root!.querySelector('[data-position]');if(position)position.textContent=`${index+1} / ${slides.length}`;schedule();}
+ root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(b=>b.addEventListener('click',()=>show(index+Number(b.dataset.step))));
+ root.addEventListener('pointerenter',()=>{hover=true;schedule();});root.addEventListener('pointerleave',()=>{hover=false;schedule();});root.addEventListener('focusin',()=>{focus=true;schedule();});root.addEventListener('focusout',e=>{focus=root.contains(e.relatedTarget as Node);schedule();});document.addEventListener('visibilitychange',schedule);reduced.addEventListener('change',schedule);schedule();}
+</script>

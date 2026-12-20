@@ -1,7 +1,7 @@
 ---
 title: 《从代码到实物》03｜3D设计
 description: 用Fusion 360给自己做一枚刻着名字的戒指。
-pubDate: 2026-12-20
+pubDate: 2026-10-14
 tags: [从代码到实物, 3D设计]
 ---
 
